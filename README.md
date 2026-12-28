@@ -8,42 +8,65 @@ praktischen Anwendung auseinanderzusetzen.
 
 Meine Idee war es, eine Anwendung zu erstellen, mit der man
 PDF-Dokumente hochladen, durchsuchen und Fragen zu deren
-Inhalten stellen kann, ohne jedes Dokument selbst vollständig
-lesen zu müssen.
+Inhalten stellen kann, ohne jedes Dokument vollständig
+selbst lesen zu müssen.
 
-Dabei war mir wichtig, dass die KI ihre Antworten möglichst
-auf Grundlage der hochgeladenen Dokumente erstellt und die
+Dabei war mir wichtig, dass die KI ihre Antworten auf
+Grundlage der hochgeladenen Dokumente erstellt und die
 verwendeten Quellen anzeigt.
 
-Die Anwendung läuft mit einem lokalen KI-Modell über Ollama.
-Für die Entwicklung habe ich Python verwendet und mich mit
-Retrieval-Augmented Generation (RAG) beschäftigt.
+Die Anwendung nutzt ein lokales KI-Modell über Ollama.
+Für die Entwicklung habe ich Python verwendet und mich
+mit Retrieval-Augmented Generation (RAG) beschäftigt.
 
-## Was kann DocuAI?
-
-- Mehrere PDF-Dateien gleichzeitig verarbeiten
-- Fragen zu hochgeladenen Dokumenten beantworten
-- Relevante Informationen und Quellen anzeigen
-- Dokumente nach bestimmten Begriffen durchsuchen
-- Dokumente automatisch zusammenfassen
-- Chatverläufe und Zusammenfassungen herunterladen
-
-Außerdem lässt sich einstellen, wie viele relevante
-Textabschnitte die KI für ihre Antwort berücksichtigen soll.
 ## Einblick in die Anwendung
 
-### Benutzeroberfläche
+### Startseite
 
-![Benutzeroberfläche](screenshots/dashboard.png)
+Über die Benutzeroberfläche können mehrere PDF-Dokumente
+hochgeladen und die KI-Einstellungen angepasst werden.
 
-### KI-Assistent und Quellenangaben
+![Startseite](screenshots/dashboard.webp)
 
-![KI-Assistent](screenshots/chat.png)
+### KI-Assistent
 
-### Automatische Dokumentenzusammenfassung
+Der Benutzer kann Fragen zu seinen Dokumenten stellen.
+Die KI sucht nach relevanten Informationen und erstellt
+eine passende Antwort mit Quellenangaben.
 
-![Zusammenfassung](screenshots/summary.png)
+![KI-Assistent](screenshots/chat2.webp)
 
+### Quellenanzeige
+
+Die gefundenen Textabschnitte können direkt eingesehen
+werden. Dadurch lassen sich die Antworten nachvollziehen
+und überprüfen.
+
+![Quellenanzeige](screenshots/chat.webp)
+
+### Dokumentenzusammenfassung
+
+Die Anwendung kann mehrere Dokumente analysieren und
+deren wichtigste Informationen zusammenfassen.
+
+![Dokumentenzusammenfassung](screenshots/summary.webp)
+
+Alle dargestellten Unternehmensdokumente enthalten
+ausschließlich fiktive Testdaten.
+
+## Funktionen
+
+- Upload mehrerer PDF-Dateien
+- Automatische Textextraktion
+- Semantische Dokumentensuche
+- Klassische Stichwortsuche
+- KI-gestützte Fragen und Antworten
+- Nachvollziehbare Quellenangaben
+- Automatische Dokumentenzusammenfassung
+- Download von Chatverläufen und Zusammenfassungen
+- Einstellbare Anzahl relevanter Textabschnitte
+- Zwischenspeicherung bereits berechneter Embeddings
+- Anzeige der Antwortzeit
 
 ## Verwendete Technologien
 
@@ -61,17 +84,19 @@ Textabschnitte die KI für ihre Antwort berücksichtigen soll.
 Zunächst wird der Text aus den hochgeladenen PDF-Dateien
 extrahiert und in kleinere Abschnitte aufgeteilt.
 
-Diese Abschnitte werden mithilfe eines Embedding-Modells in
-Vektoren umgewandelt. Wenn der Benutzer eine Frage stellt,
-sucht die Anwendung nach den inhaltlich relevantesten
-Textabschnitten.
+Diese Abschnitte werden mithilfe eines Embedding-Modells
+in Vektoren umgewandelt.
 
+Wenn der Benutzer eine Frage stellt, sucht die Anwendung
+nach den inhaltlich relevantesten Textabschnitten.
 Die gefundenen Informationen werden anschließend an das
-Sprachmodell übergeben. Auf dieser Grundlage erstellt die KI
-eine Antwort.
+Sprachmodell übergeben.
 
-Um unnötige Berechnungen zu vermeiden, werden bereits
-berechnete Dokumentvektoren zwischengespeichert.
+Auf dieser Grundlage erstellt die KI eine Antwort.
+
+Bereits berechnete Dokumentvektoren werden innerhalb
+der Benutzersitzung zwischengespeichert, um unnötige
+Berechnungen zu vermeiden.
 
 ## Herausforderungen während der Entwicklung
 
@@ -83,8 +108,8 @@ zugeordnet wurden oder die KI vorhandene Informationen
 nicht erkannt hat.
 
 Ein konkretes Beispiel war eine Test-Stromrechnung, bei der
-die KI den Rechnungsbetrag nicht finden konnte, obwohl dieser
-im Dokument vorhanden war.
+die KI den Rechnungsbetrag nicht finden konnte, obwohl
+dieser im Dokument vorhanden war.
 
 Bei der Überprüfung der gefundenen Quellen stellte ich fest,
 dass teilweise nur die Überschriften der Dokumente an das
@@ -102,17 +127,15 @@ RAG-Systems ist.
 
 ## Tests
 
-Um die Anwendung nicht nur mit einzelnen persönlichen
-Dokumenten zu testen, habe ich drei fiktive Testdokumente
-aus der Energiebranche erstellt:
+Für die Überprüfung der Anwendung habe ich drei fiktive
+Dokumente aus der Energiebranche erstellt:
 
 - Eine Stromrechnung
 - Tarifinformationen
 - Ein technisches Handbuch
 
-Damit habe ich unter anderem überprüft, ob die KI
-Zahlen, Zeiträume und Informationen aus mehreren
-Dokumenten korrekt erkennen kann.
+Damit habe ich getestet, ob die KI Zahlen, Zeiträume und
+Informationen aus mehreren Dokumenten erkennen kann.
 
 | Test | Ergebnis |
 |---|---|
@@ -127,26 +150,26 @@ Dokumenten korrekt erkennen kann.
 Nach der Optimierung wurden alle sieben manuellen
 Testfälle erfolgreich abgeschlossen.
 
-Das bedeutet allerdings nicht, dass die Anwendung
-bei jedem Dokument fehlerfreie Antworten liefert.
+Das bedeutet allerdings nicht, dass die Anwendung bei
+jedem Dokument fehlerfreie Antworten liefert.
 
 ## Installation
 
 Python und Ollama müssen bereits installiert sein.
 
-Zuerst eine virtuelle Python-Umgebung erstellen:
+Virtuelle Python-Umgebung erstellen:
 
 ```powershell
 python -m venv .venv
 ```
 
-Anschließend die benötigten Bibliotheken installieren:
+Benötigte Bibliotheken installieren:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Die beiden KI-Modelle herunterladen:
+KI-Modelle herunterladen:
 
 ```powershell
 ollama pull qwen2.5:3b-instruct
@@ -159,7 +182,8 @@ Ollama starten und anschließend die Anwendung ausführen:
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Die Anwendung öffnet sich unter:
+Die Anwendung ist anschließend unter folgender
+Adresse erreichbar:
 
 http://localhost:8501
 
@@ -172,8 +196,9 @@ erstellt werden:
 
 ## Was ich aus dem Projekt gelernt habe
 
-Durch dieses Projekt konnte ich erste praktische Erfahrungen
-mit lokalen Sprachmodellen, Embeddings und RAG sammeln.
+Durch dieses Projekt konnte ich erste praktische
+Erfahrungen mit lokalen Sprachmodellen, Embeddings und
+Retrieval-Augmented Generation sammeln.
 
 Besonders interessant fand ich, wie stark die Qualität
 der Antworten von der Dokumentenverarbeitung und der
@@ -185,12 +210,12 @@ integriert, getestet und anhand der Ergebnisse verbessert.
 
 ## Ausblick
 
-DocuAI ist aktuell ein funktionsfähiger Prototyp,
-den ich in Zukunft gerne weiterentwickeln möchte.
+DocuAI ist aktuell ein funktionsfähiger Prototyp, den ich
+in Zukunft gerne weiterentwickeln möchte.
 
 Mögliche Erweiterungen sind:
 
-- Unterstützung gescannter PDF-Dokumente durch OCR
+- Unterstützung gescannter PDFs durch OCR
 - Schnellere Verarbeitung größerer Dokumente
 - Automatisierte Qualitätstests
 - Verbesserte Antwortgenauigkeit
