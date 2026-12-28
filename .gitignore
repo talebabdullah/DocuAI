@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+.vscode/
+*.pdf
+DocuAI_Chatverlauf.txt
+DocuAI_Zusammenfassung.txt
