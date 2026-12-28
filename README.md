@@ -30,6 +30,20 @@ Retrieval-Augmented Generation (RAG) beschäftigt.
 
 Außerdem lässt sich einstellen, wie viele relevante
 Textabschnitte die KI für ihre Antwort berücksichtigen soll.
+## Einblick in die Anwendung
+
+### Benutzeroberfläche
+
+![Benutzeroberfläche](screenshots/dashboard.png)
+
+### KI-Assistent und Quellenangaben
+
+![KI-Assistent](screenshots/chat.png)
+
+### Automatische Dokumentenzusammenfassung
+
+![Zusammenfassung](screenshots/summary.png)
+
 
 ## Verwendete Technologien
 
