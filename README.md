@@ -26,7 +26,7 @@ mit Retrieval-Augmented Generation (RAG) beschäftigt.
 Über die Benutzeroberfläche können mehrere PDF-Dokumente
 hochgeladen und die KI-Einstellungen angepasst werden.
 
-![Startseite](screenshots/dashboard.webp)
+![Startseite](screenshots/dashboard.png)
 
 ### KI-Assistent
 
@@ -34,7 +34,7 @@ Der Benutzer kann Fragen zu seinen Dokumenten stellen.
 Die KI sucht nach relevanten Informationen und erstellt
 eine passende Antwort mit Quellenangaben.
 
-![KI-Assistent](screenshots/chat2.webp)
+![KI-Assistent](screenshots/chat2.png)
 
 ### Quellenanzeige
 
@@ -42,14 +42,14 @@ Die gefundenen Textabschnitte können direkt eingesehen
 werden. Dadurch lassen sich die Antworten nachvollziehen
 und überprüfen.
 
-![Quellenanzeige](screenshots/chat.webp)
+![Quellenanzeige](screenshots/chat.png)
 
 ### Dokumentenzusammenfassung
 
 Die Anwendung kann mehrere Dokumente analysieren und
 deren wichtigste Informationen zusammenfassen.
 
-![Dokumentenzusammenfassung](screenshots/summary.webp)
+![Dokumentenzusammenfassung](screenshots/summary.png)
 
 Alle dargestellten Unternehmensdokumente enthalten
 ausschließlich fiktive Testdaten.
